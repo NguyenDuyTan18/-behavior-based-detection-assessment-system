@@ -1,0 +1,18 @@
+services:
+  caldera:
+    image: mitre/caldera:latest
+    restart: always
+    ports:
+      - "8888:8888" # If you change the host port (the left one) do not forget to update CALDERA_PUBLIC_URL everywhere
+    environment:
+      CALDERA_URL: ${CALDERA_PUBLIC_URL:-http://10.13.131.196:8888}
+    volumes:
+      - type: bind
+        source: ./caldera.yml
+        target: /usr/src/app/conf/local.yml
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http:/10.13.131.196:8888')\" || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

@@ -1,0 +1,167 @@
+<!-- <!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenAEV × Wazuh Detection Evaluator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header><div><p class="eyebrow">BAS / SIEM VALIDATION</p><h1>OpenAEV × Wazuh Detection Evaluator</h1><p>Đối chiếu ground truth, chấm điểm phát hiện, ánh xạ MITRE và chuẩn ATTT.</p></div><span class="status">LOCAL APP</span></header>
+
+    <section class="panel input-panel">
+      <form id="evaluateForm">
+        <div class="grid two">
+          <label class="drop"><span>OpenAEV log</span><input required type="file" name="openaev_log" accept=".json,.jsonl,.ndjson,.log,.txt"><small>Ground truth có technique, title, command</small></label>
+          <label class="drop"><span>Wazuh alerts</span><input required type="file" name="wazuh_log" accept=".json,.jsonl,.ndjson,.log,.txt"><small>Cảnh báo Wazuh/Sysmon dạng JSON</small></label>
+        </div>
+        <div class="grid controls">
+          <label>Cấp độ hệ thống<select name="security_level">{% for n, item in levels.items() %}<option value="{{ n }}" {% if n==2 %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></label>
+          <label>Mô hình AI<input name="model" value="gemini-2.5-flash"></label>
+          <label class="toggle"><input type="checkbox" id="useAi"><span></span>Dùng AI bổ sung</label>
+          <button type="submit" id="runBtn">Phân tích</button>
+        </div>
+        <p class="error" id="error"></p>
+      </form>
+    </section>
+
+    <section id="resultArea" hidden>
+      <div class="metrics" id="metrics"></div>
+      <div class="grid charts">
+        <section class="panel"><h2>Điểm theo MITRE technique</h2><canvas id="scoreChart"></canvas></section>
+        <section class="panel"><h2>Tỷ lệ phát hiện</h2><canvas id="detectChart"></canvas></section>
+      </div>
+      <section class="panel toolbar"><div><h2>Kết quả chi tiết</h2><p id="baselineText"></p></div><div><a id="jsonLink">JSON</a><a id="mdLink">Markdown</a><button onclick="window.print()">In / PDF</button></div></section>
+      <section class="panel table-wrap"><table><thead><tr><th>MITRE</th><th>Nhiệm vụ</th><th>Điểm</th><th>Trạng thái</th><th>Evidence</th><th>Chuẩn ATTT</th><th>Khuyến nghị</th></tr></thead><tbody id="resultBody"></tbody></table></section>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html> -->
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenAEV × Wazuh Detection Evaluator | SOC Validation Suite</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <main class="shell">
+    
+    <!-- SOC Top Navigation & Telemetry Header -->
+    <header>
+      <div>
+        <p class="eyebrow">SOC / SIEM VALIDATION PLATFORM</p>
+        <h1>OpenAEV × Wazuh Detection Evaluator</h1>
+        <p>Ground truth mapping, detection scoring, MITRE ATT&CK alignment, and cybersecurity compliance verification.</p>
+      </div>
+      <span class="status">● LOCAL APP ENGINE</span>
+    </header>
+
+    <!-- Data Ingestion & Configuration Panel -->
+    <section class="panel input-panel">
+      <form id="evaluateForm">
+        <div class="grid two">
+          <label class="drop">
+            <span>[LOG INGEST] OpenAEV Log</span>
+            <input required type="file" name="openaev_log" accept=".json,.jsonl,.ndjson,.log,.txt">
+            <small>Ground truth containing technique, title, and command execution details</small>
+          </label>
+          
+          <label class="drop">
+            <span>[SIEM INGEST] Wazuh Alerts</span>
+            <input required type="file" name="wazuh_log" accept=".json,.jsonl,.ndjson,.log,.txt">
+            <small>Wazuh / Sysmon alert log files in JSON/NDJSON format</small>
+          </label>
+        </div>
+
+        <div class="grid controls">
+          <label>
+            Security Level
+            <select name="security_level">
+              {% for n, item in levels.items() %}
+                <option value="{{ n }}" {% if n==2 %}selected{% endif %}>{{ item.name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label>
+            AI Model
+            <input name="model" value="gemini-2.5-flash">
+          </label>
+
+          <label class="toggle">
+            <input type="checkbox" id="useAi">
+            <span></span>
+            Enable AI Enhancement
+          </label>
+
+          <button type="submit" id="runBtn">⚡ Analyze Telemetry</button>
+        </div>
+
+        <p class="error" id="error"></p>
+      </form>
+    </section>
+
+    <!-- Analysis & Detection Dashboard -->
+    <section id="resultArea" hidden>
+      
+      <!-- High-level Metrics Summary -->
+      <div class="metrics" id="metrics"></div>
+
+      <!-- Detection Charts & MITRE Mapping -->
+      <div class="grid charts">
+        <section class="panel">
+          <h2>Scores by MITRE Technique</h2>
+          <canvas id="scoreChart"></canvas>
+        </section>
+
+        <section class="panel">
+          <h2>Detection Rate</h2>
+          <canvas id="detectChart"></canvas>
+        </section>
+      </div>
+
+      <!-- Action Toolbar & Data Export -->
+      <section class="panel toolbar">
+        <div>
+          <h2>Detailed Findings</h2>
+          <p id="baselineText"></p>
+        </div>
+        <div>
+          <a id="jsonLink">Export JSON</a>
+          <a id="mdLink">Export Markdown</a>
+          <button onclick="window.print()">🖨️ Print / PDF</button>
+        </div>
+      </section>
+
+      <!-- Detailed Findings Grid / Table -->
+      <section class="panel table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>MITRE ATT&CK</th>
+              <th>Task / Scenario</th>
+              <th>Score</th>
+              <th>Status</th>
+              <th>Evidence</th>
+              <th>Security Standard</th>
+              <th>Remediation</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </section>
+
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

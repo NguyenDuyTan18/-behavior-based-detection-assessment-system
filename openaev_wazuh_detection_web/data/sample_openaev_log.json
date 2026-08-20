@@ -1,0 +1,44 @@
+[
+  {
+    "title": "System Network Configuration Discovery on Windows",
+    "command": "System Network Configuration Discovery on Windows",
+    "attack_type": "discovery",
+    "technique": "t1016",
+    "mitre_raw": "platform:windows, technique:t1016, source:atomic-red-team, executor:command_prompt"
+  },
+  {
+    "title": "System Information Discovery",
+    "command": "System Information Discovery",
+    "attack_type": "discovery",
+    "technique": "t1082",
+    "mitre_raw": "platform:windows, source:atomic-red-team, technique:t1082, executor:command_prompt"
+  },
+  {
+    "title": "Process Discovery - tasklist",
+    "command": "Process Discovery - tasklist",
+    "attack_type": "discovery",
+    "technique": "t1057",
+    "mitre_raw": "technique:t1057, platform:windows, source:atomic-red-team, executor:command_prompt"
+  },
+  {
+    "title": "HKCU - Policy Settings Explorer Run Key",
+    "command": "reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v atomictest /d C:\\\\Windows\\\\System32\\\\calc.exe /f",
+    "attack_type": "persistence",
+    "technique": "t1547.001",
+    "mitre_raw": "executor:powershell, platform:windows, source:atomic-red-team, technique:t1547.001"
+  },
+  {
+    "title": "System Owner/User Discovery",
+    "command": "System Owner/User Discovery",
+    "attack_type": "discovery",
+    "technique": "t1033",
+    "mitre_raw": "platform:windows, source:atomic-red-team, technique:t1033, executor:command_prompt"
+  },
+  {
+    "title": "PowerShell Command Execution",
+    "command": "& (gcm ('ie{0}' -f 'x')) (\"Wr\"+\"it\"+\"e-H\"+\"ost 'H\"+\"el\"+\"lo, fr\"+\"om P\"+\"ow\"+\"erS\"+\"h\"+\"ell!'\")",
+    "attack_type": "execution",
+    "technique": "t1059.001",
+    "mitre_raw": "platform:windows, source:atomic-red-team, technique:t1059.001, executor:command_prompt"
+  }
+]

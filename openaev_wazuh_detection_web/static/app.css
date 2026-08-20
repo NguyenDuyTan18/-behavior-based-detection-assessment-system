@@ -1,0 +1,468 @@
+/* ==========================================================================
+   OpenAEV × Wazuh Detection Evaluator — SOC Console Aesthetic
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --ink: #0e1420;
+  --panel: #ffffff;
+  --panel-2: #f4f6fa;
+  --chrome: #171d2b;
+  --chrome-2: #1f2739;
+  --border: #e2e6ee;
+  --border-dark: #2a3245;
+  --text: #1b2233;
+  --text-dim: #6b7385;
+  --text-inverse: #cbd3e6;
+
+  --blue: #3b6fe0;
+  --blue-dim: #b9cbfa;
+  --orange: #f2994a;
+  --orange-dim: #fbd9b3;
+  --green: #2fbf71;
+  --red: #e5484d;
+  --amber: #e0a72f;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 2px rgba(14, 20, 32, 0.06), 0 8px 24px -12px rgba(14, 20, 32, 0.18);
+  --font-ui: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  color: var(--text);
+  background: var(--panel-2);
+  background-image: radial-gradient(circle at 1px 1px, rgba(14,20,32,0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.shell {
+  max-width: 1240px;
+  margin: 32px auto 64px;
+  padding: 0 20px;
+}
+
+/* --------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------- */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--chrome);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 22px 28px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  width: 44px;
+  height: 12px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle 5px at 6px 6px, #e5484d 100%, transparent 101%),
+    radial-gradient(circle 5px at 22px 6px, #e0a72f 100%, transparent 101%),
+    radial-gradient(circle 5px at 38px 6px, #2fbf71 100%, transparent 101%);
+}
+
+header > div { padding-top: 14px; }
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--blue-dim);
+  text-transform: uppercase;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+header p {
+  margin: 0;
+  max-width: 560px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-inverse);
+}
+
+.status {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--green);
+  background: rgba(47, 191, 113, 0.12);
+  border: 1px solid rgba(47, 191, 113, 0.35);
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------
+   Panels & Inputs
+   -------------------------------------------------------------------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 24px 28px;
+}
+
+.input-panel {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  border-top: none;
+  margin-bottom: 24px;
+}
+
+.grid { display: grid; gap: 18px; }
+.grid.two { grid-template-columns: 1fr 1fr; }
+.grid.controls {
+  grid-template-columns: 1fr 1fr auto auto;
+  align-items: end;
+  margin-top: 18px;
+}
+.grid.charts { grid-template-columns: 1.3fr 1fr; margin-bottom: 24px; }
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  transition: border-color .15s ease, background .15s ease;
+}
+.drop:hover { border-color: var(--blue-dim); background: #eef2fd; }
+
+.drop span {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.drop small {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+select, input[type="text"], input:not([type="file"]):not([type="checkbox"]) {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.toggle {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+.toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.toggle span {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  background: #d7dce6;
+  border-radius: 999px;
+  transition: background .15s ease;
+  flex-shrink: 0;
+}
+.toggle span::before {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 18px; height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  transition: transform .15s ease;
+}
+.toggle input:checked + span { background: var(--blue); }
+.toggle input:checked + span::before { transform: translateX(16px); }
+
+button, .toolbar a {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13.5px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+#runBtn {
+  padding: 12px 20px;
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(59, 111, 224, 0.6);
+}
+#runBtn:hover { background: #2f5fcf; }
+
+.error {
+  margin: 14px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--red);
+}
+
+/* --------------------------------------------------------------------
+   Metrics Summary
+   -------------------------------------------------------------------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.metric {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  border-left: 3px solid var(--blue);
+}
+
+.metric span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.metric b {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------
+   Toolbar
+   -------------------------------------------------------------------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+#baselineText {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.toolbar > div:last-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.toolbar a {
+  padding: 9px 14px;
+  color: var(--blue);
+  background: #eef2fd;
+  text-decoration: none;
+}
+
+.toolbar button {
+  padding: 9px 14px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* --------------------------------------------------------------------
+   TABLE LAYOUT FIXED — FIX TRÀN KHUNG & MITRE XUỐNG HÀNG
+   -------------------------------------------------------------------- */
+.table-wrap { 
+  padding: 0; 
+  overflow-x: auto;
+}
+
+.table-wrap h2 { 
+  padding: 24px 28px 12px; 
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed; /* BẮT BUỘC: Ép các cột tuân thủ % chiều rộng */
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+/* Phân bổ tỉ lệ các cột (Tổng = 100%) */
+thead th:nth-child(1) { width: 18%; } /* MITRE ATT&CK */
+thead th:nth-child(2) { width: 14%; } /* Task / Scenario */
+thead th:nth-child(3) { width: 10%; } /* Score */
+thead th:nth-child(4) { width: 10%; } /* Status */
+thead th:nth-child(5) { width: 14%; } /* Evidence */
+thead th:nth-child(6) { width: 12%; } /* Security Standard */
+thead th:nth-child(7) { width: 22%; } /* Remediation */
+
+thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: var(--panel-2);
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafbfd; }
+
+/* 1. ĐỊNH DẠNG CỘT MITRE ATT&CK (Xử lý ép xuống hàng) */
+td:first-child {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 600;
+  white-space: normal; /* Cho phép xuống hàng */
+  word-break: break-word;
+}
+
+/* Tên kỹ thuật bên dưới Mã MITRE ID */
+td:first-child .muted, .muted {
+  display: block; /* Ép xuống hàng hoàn toàn */
+  margin-top: 4px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-dim);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* 2. CỘT SCORE */
+.score {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* 3. CỘT STATUS & PILLS */
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.pill.ok      { background: rgba(47,191,113,0.12); color: #1c9457; }
+.pill.bad     { background: rgba(229,72,77,0.12);  color: #c53338; }
+.pill.partial { background: rgba(224,167,47,0.14); color: #a5780f; }
+
+.tag {
+  display: inline-block;
+  margin: 3px 4px 3px 0;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--blue);
+  background: #eef2fd;
+  border: 1px solid var(--blue-dim);
+  border-radius: 5px;
+  white-space: normal;
+}
+
+/* 4. CỘT EVIDENCE */
+.evidence {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+/* 5. CỘT REMEDIATION (Định dạng danh sách căn lề chuẩn) */
+td:last-child, .remediation-cell {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+td:last-child ul, .remediation-cell ul {
+  margin: 0;
+  padding-left: 14px;
+}
+
+td:last-child li, .remediation-cell li {
+  margin-bottom: 5px;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------
+   Responsive & Print
+   -------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .grid.two, .grid.controls, .grid.charts { grid-template-columns: 1fr; }
+  .toolbar { flex-direction: column; align-items: flex-start; }
+  header { flex-direction: column; align-items: flex-start; }
+}
+
+@media print {
+  body { background: #fff; }
+  .input-panel, .toolbar button, .toolbar a { display: none; }
+  .panel { box-shadow: none; border: 1px solid #ccc; }
+}
